@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order History — Bloomify</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#26422F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3D5A45',
+        'on-primary-container': '#FFFFFF',
+        'sage-mist': '#E8F0E9',
+        'on-sage-mist': '#1F3526',
+        'secondary': '#8E4A54',
+        'on-secondary': '#FFFFFF',
+        'pastel-pink': '#F8DDE0',
+        'on-pastel-pink': '#4A1C24',
+        'tertiary': '#573237',
+        'on-tertiary': '#FFFFFF',
+        'background': '#FCF9F4',
+        'on-background': '#1C1C19',
+        'surface': '#FCF9F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3EE',
+        'surface-container': '#F0EDE9',
+        'surface-container-high': '#EBE8E3',
+        'on-surface': '#1C1C19',
+        'on-surface-variant': '#424842',
+        'outline': '#727972',
+        'outline-variant': '#D8DDD6',
+        'success': '#266039',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F4E6',
+        'on-success-container': '#163B20',
+        'warning': '#9A5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0DB',
+        'on-warning-container': '#5C3100',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Announcement Strip -->
+    <div class="bg-primary text-on-primary py-2 px-gutter-md">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm">Same-day hand delivery across Cairo &amp; Giza on orders placed before 4:00 PM</p>
+        <a href="../admin-dashboard/AdminDashboard.html" class="hidden sm:inline-flex items-center gap-1 font-label text-label-sm underline underline-offset-4 hover:opacity-80">
+          <span data-design-text-token="label-sm">Admin Portal</span>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Storefront Header -->
+    <header class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-10 h-10 rounded-full bg-sage-mist text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_florist</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Bloomify</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1">Home</a>
+          <a href="../shop/Shop.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1">Shop</a>
+          <a href="../shop/Shop.html#categories" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1">Categories</a>
+          <a href="../home/Home.html#about" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1">About Us</a>
+          <a href="../home/Home.html#contact" class="font-label text-label-lg text-on-surface-variant hover:text-primary py-1">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../order-history/OrderHistory.html" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full bg-sage-mist text-on-sage-mist font-label text-label-md">
+            <span data-design-text-token="label-md">Nour Hassan • Orders</span>
+          </a>
+          <a href="../wishlist/Wishlist.html" aria-label="Wishlist with 2 items" class="relative w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface hover:bg-pastel-pink hover:text-on-pastel-pink">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span aria-hidden="true" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+          <a href="../cart/Cart.html" aria-label="Shopping cart with 3 items" class="relative w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span aria-hidden="true" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+      <div class="mb-gutter-xl">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Order History</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Track your current and past floral orders. Historical order details remain preserved even if seasonal items are retired.</p>
+      </div>
+
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest border border-outline-variant/70 shadow-sm">
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant/70">
+            <tr>
+              <th scope="col" class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Order ID</span></th>
+              <th scope="col" class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Order Date</span></th>
+              <th scope="col" class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Products</span></th>
+              <th scope="col" class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Total Price</span></th>
+              <th scope="col" class="px-gutter-md py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+              <th scope="col" class="px-gutter-md py-3.5 text-right text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Action</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant/50">
+            <tr class="hover:bg-surface-container-low/50">
+              <td class="px-gutter-md py-4"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#BLM-2046</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">24 Dec 2026</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Velvet Blush Rose Bouquet (×2), Pastel Morning Tulips (×1)</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">EGP 2,420</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">Pending</span></td>
+              <td class="px-gutter-md py-4 text-right"><button type="button" onclick="openOrderModal(&#39;#BLM-2046&#39;,&#39;24 Dec 2026&#39;,&#39;Pending&#39;,&#39;EGP 2,420&#39;,&#39;Velvet Blush Rose Bouquet (×2) — EGP 1,700&lt;br&gt;Pastel Morning Tulips (×1) — EGP 720&#39;)" class="px-gutter-md py-1.5 rounded-full border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low">View Order Details</button></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low/50">
+              <td class="px-gutter-md py-4"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#BLM-2031</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">18 Dec 2026</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Ivory Phalaenopsis Orchid (×1)</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">EGP 1,450</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-success-container text-on-success-container">Confirmed</span></td>
+              <td class="px-gutter-md py-4 text-right"><button type="button" onclick="openOrderModal(&#39;#BLM-2031&#39;,&#39;18 Dec 2026&#39;,&#39;Confirmed&#39;,&#39;EGP 1,450&#39;,&#39;Ivory Phalaenopsis Orchid (×1) — EGP 1,450&#39;)" class="px-gutter-md py-1.5 rounded-full border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low">View Order Details</button></td>
+            </tr>
+            <tr class="hover:bg-surface-container-low/50">
+              <td class="px-gutter-md py-4"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#BLM-2019</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">10 Dec 2026</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Crimson Velvet Roses (×1)</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">EGP 980</span></td>
+              <td class="px-gutter-md py-4"><span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-error-container text-on-error-container">Rejected</span></td>
+              <td class="px-gutter-md py-4 text-right"><button type="button" onclick="openOrderModal(&#39;#BLM-2019&#39;,&#39;10 Dec 2026&#39;,&#39;Rejected&#39;,&#39;EGP 980&#39;,&#39;Crimson Velvet Roses (×1) — EGP 980 (Out of stock at dispatch)&#39;)" class="px-gutter-md py-1.5 rounded-full border border-outline-variant text-primary font-label text-label-md hover:bg-surface-container-low">View Order Details</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+
+    <footer class="bg-surface-container-low border-t border-outline-variant/60 py-gutter-xl mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">© 2026 Bloomify Flower Store. All prices in EGP.</p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">14 Brazil St, Zamalek, Cairo • +20 100 456 7890</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Order Details Modal -->
+  <dialog id="order-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-lg w-full backdrop:bg-on-surface/40">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <h2 id="modal-order-id" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Order #BLM-2046</h2>
+        <p id="modal-order-meta" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">24 Dec 2026 • Pending</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;order-modal&#39;).close()" aria-label="Close dialog" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="modal-order-items" class="rounded-md bg-surface-container-low p-gutter-md mb-gutter-md font-body text-body-md text-on-surface"></div>
+    <div class="flex items-center justify-between mb-gutter-lg">
+      <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total</span>
+      <span id="modal-order-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums"></span>
+    </div>
+    <footer class="flex justify-end">
+      <button type="button" onclick="document.getElementById(&#39;order-modal&#39;).close()" class="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg">Close</button>
+    </footer>
+  </dialog>
+
+  <script>
+    function openOrderModal(id, date, status, total, items) {
+      document.getElementById('modal-order-id').textContent = 'Order ' + id;
+      document.getElementById('modal-order-meta').textContent = date + ' • Status: ' + status;
+      document.getElementById('modal-order-items').innerHTML = items;
+      document.getElementById('modal-order-total').textContent = total;
+      document.getElementById('order-modal').showModal();
+    }
+  </script>
+
+
+</body></html>

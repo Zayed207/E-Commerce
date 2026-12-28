@@ -1,0 +1,405 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop Flowers — Bloomify</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#26422F',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#3D5A45',
+        'on-primary-container': '#FFFFFF',
+        'sage-mist': '#E8F0E9',
+        'on-sage-mist': '#1F3526',
+        'secondary': '#8E4A54',
+        'on-secondary': '#FFFFFF',
+        'pastel-pink': '#F8DDE0',
+        'on-pastel-pink': '#4A1C24',
+        'tertiary': '#573237',
+        'on-tertiary': '#FFFFFF',
+        'background': '#FCF9F4',
+        'on-background': '#1C1C19',
+        'surface': '#FCF9F4',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F6F3EE',
+        'surface-container': '#F0EDE9',
+        'surface-container-high': '#EBE8E3',
+        'on-surface': '#1C1C19',
+        'on-surface-variant': '#424842',
+        'outline': '#727972',
+        'outline-variant': '#D8DDD6',
+        'success': '#266039',
+        'on-success': '#FFFFFF',
+        'success-container': '#E2F4E6',
+        'on-success-container': '#163B20',
+        'warning': '#9A5000',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFF0DB',
+        'on-warning-container': '#5C3100',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['52px', { lineHeight: '60px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-md': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Announcement Strip -->
+    <div class="bg-primary text-on-primary py-2 px-gutter-md">
+      <div class="max-w-7xl mx-auto flex items-center justify-between gap-gutter-md">
+        <p data-design-text-token="label-sm" class="font-label text-label-sm">Same-day hand delivery across Cairo &amp; Giza on orders placed before 4:00 PM</p>
+        <a href="../admin-dashboard/AdminDashboard.html" class="hidden sm:inline-flex items-center gap-1 font-label text-label-sm underline underline-offset-4 hover:opacity-80">
+          <span data-design-text-token="label-sm">Admin Portal</span>
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Storefront Header -->
+    <header class="sticky top-0 z-30 bg-surface/95 border-b border-outline-variant/60">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../home/Home.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="w-10 h-10 rounded-full bg-sage-mist text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_florist</span>
+          </span>
+          <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Bloomify</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="../home/Home.html" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">Home</a>
+          <a href="../shop/Shop.html" class="font-label text-label-lg text-primary border-b-2 border-primary py-1">Shop</a>
+          <a href="../shop/Shop.html#categories" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">Categories</a>
+          <a href="../home/Home.html#about" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">About Us</a>
+          <a href="../home/Home.html#contact" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="hidden md:flex items-center relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input id="header-search" type="search" placeholder="Search flowers..." aria-label="Search flowers" oninput="filterProducts()" class="w-48 xl:w-60 rounded-full bg-surface-container-lowest border border-outline-variant pl-9 pr-gutter-md py-2 text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+          </div>
+
+          <a href="../auth/Auth.html" class="hidden sm:inline-flex items-center gap-1.5 px-gutter-md py-2 rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-md">Login / Register</span>
+          </a>
+
+          <a href="../wishlist/Wishlist.html" aria-label="Wishlist with 2 items" class="relative w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant flex items-center justify-center text-on-surface hover:bg-pastel-pink hover:text-on-pastel-pink transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">favorite</span>
+            <span aria-hidden="true" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">2</span>
+          </a>
+
+          <a href="../cart/Cart.html" aria-label="Shopping cart with 3 items" class="relative w-10 h-10 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            <span aria-hidden="true" class="absolute -top-1 -right-1 min-w-[20px] h-5 px-1.5 rounded-full bg-secondary text-on-secondary font-label text-label-sm flex items-center justify-center tabular-nums">3</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-page-margin py-gutter-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-xl">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">Shop All Flowers</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Browse freely without an account. Sign in when you are ready to add items to your cart or wishlist.</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <label for="sort-select" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Sort by</label>
+          <select id="sort-select" onchange="filterProducts()" class="rounded-full bg-surface-container-lowest border border-outline-variant px-gutter-md py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            <option value="featured">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <!-- Filters Sidebar -->
+        <aside id="categories" class="lg:col-span-3 rounded-lg bg-surface-container-lowest p-gutter-lg border border-outline-variant/60 shadow-sm flex flex-col gap-gutter-lg">
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-sm">Search by Name</h2>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+              <input id="shop-search" type="search" placeholder="e.g. Roses, Orchids..." oninput="filterProducts()" class="w-full rounded-md bg-surface-container-low border border-outline-variant pl-9 pr-3 py-2 text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            </div>
+          </div>
+
+          <div>
+            <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-gutter-sm">Category</h2>
+            <div class="flex flex-col gap-gutter-xs">
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="category" value="All" checked onchange="filterProducts()" class="text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">All Categories</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="category" value="Roses" onchange="filterProducts()" class="text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Roses</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="category" value="Tulips" onchange="filterProducts()" class="text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Tulips</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="category" value="Sunflowers" onchange="filterProducts()" class="text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Sunflowers</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="category" value="Orchids" onchange="filterProducts()" class="text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Orchids</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="category" value="Lilies" onchange="filterProducts()" class="text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Lilies</span>
+              </label>
+              <label class="flex items-center gap-gutter-sm cursor-pointer">
+                <input type="radio" name="category" value="Bouquets" onchange="filterProducts()" class="text-primary focus:ring-primary">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Bouquets</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-gutter-xs">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Max Price</h2>
+              <span id="price-val" data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">EGP 2,000</span>
+            </div>
+            <input id="price-range" type="range" min="400" max="2000" step="50" value="2000" oninput="document.getElementById(&#39;price-val&#39;).textContent=&#39;EGP &#39; + Number(this.value).toLocaleString(); filterProducts()" class="w-full accent-primary">
+            <div class="flex justify-between font-label text-label-sm text-on-surface-variant mt-1 tabular-nums">
+              <span>EGP 400</span>
+              <span>EGP 2,000</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="resetFilters()" class="w-full py-2.5 rounded-full border border-outline-variant text-on-surface font-label text-label-md hover:bg-surface-container-low transition-colors">
+            Reset Filters
+          </button>
+        </aside>
+
+        <!-- Product Grid -->
+        <section class="lg:col-span-9 flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <p id="results-count" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Showing 6 floral arrangements</p>
+          </div>
+
+          <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Rendered by JS -->
+          </div>
+
+          <!-- No Search Results Empty State -->
+          <div id="empty-results" hidden class="rounded-xl bg-surface-container-lowest border border-outline-variant/60 p-section text-center flex flex-col items-center gap-gutter-md">
+            <span class="w-16 h-16 rounded-full bg-pastel-pink text-on-pastel-pink flex items-center justify-center">
+              <span class="material-symbols-outlined text-[32px]" aria-hidden="true">search_off</span>
+            </span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">No matching flowers found</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant max-w-md">Try clearing your search term or widening the price range to explore all seasonal stems.</p>
+            <button type="button" onclick="resetFilters()" class="px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container">Show All Flowers</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-low border-t border-outline-variant/60 pt-section pb-gutter-xl mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin grid grid-cols-1 md:grid-cols-4 gap-gutter-xl pb-gutter-xl border-b border-outline-variant/60">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="w-9 h-9 rounded-full bg-sage-mist text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_florist</span>
+            </span>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary">Bloomify</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Modern botanical studio bringing fresh, thoughtfully arranged flowers to every celebration in Egypt.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-1">Shop</h4>
+          <a href="../shop/Shop.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">All Flowers</a>
+          <a href="../wishlist/Wishlist.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Wishlist</a>
+          <a href="../cart/Cart.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Shopping Cart</a>
+          <a href="../order-history/OrderHistory.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Order History</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-1">Account &amp; Admin</h4>
+          <a href="../auth/Auth.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Customer Login</a>
+          <a href="../auth/Auth.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Create Account</a>
+          <a href="../admin-dashboard/AdminDashboard.html" class="font-body text-body-md text-on-surface-variant hover:text-primary">Admin Dashboard</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <h4 data-design-text-token="title-md" class="font-title text-title-md text-on-surface mb-1">Contact Us</h4>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">14 Brazil St, Zamalek, Cairo</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">+20 100 456 7890</p>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">hello@bloomify.eg</p>
+        </div>
+      </div>
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-page-margin pt-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">© 2026 Bloomify Flower Store. All prices in EGP.</p>
+        <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Open Daily: 9:00 AM – 10:00 PM</p>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary shadow-lg">
+    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+    <span id="toast-msg" data-design-text-token="label-lg" class="font-label text-label-lg"></span>
+  </div>
+
+  <script data-stitch-original-script="8407d90b66592974===../../images/flower_roses.jpg|||0561ae1d4175a047===../../images/flower_tulips.jpg|||f42a13a4da4a97f6===../../images/flower_sunflowers.jpg|||063e22746f948cb4===../../images/flower_orchids.jpg|||93384b639697b4e9===../../images/flower_lilies.jpg|||7ab30a9cb0628584===../../images/flower_bouquet.jpg|||8407d90b66592974===../../images/flower_roses.jpg">
+    var PRODUCTS = [
+      { id: 1, name: 'Velvet Blush Rose Bouquet', cat: 'Roses', price: 850, stock: 18, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4wjFcqhEzFirpcenp3vUynjJeIEdImawgTqFrJc-0Q7mzI1TA6ML-cx1G53TMDH8t6QbZCC9hp0qzlZzlJvHr0aqlw2CpzixrFNxTvbyrdHq9h-gdMBLb-S-ve_ICuDtoOvrrDH2WWUQGKEgJjCPx5qq1qZPO6vCSunQBzNT_Yv22-mlCP-L8JK8NLoUg38jw5sM0MSvqEZ8WYmp10OgpSjuBI5-5curzZ4f_G0UGmbazoE7W' },
+      { id: 2, name: 'Pastel Morning Tulips', cat: 'Tulips', price: 720, stock: 12, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBcBLwIUsxiaJHYQAB6ELa1u10HhPx7fXUfKUZ9uQx5V5l9fPDJxjnIKcMOP1XitCERw_Lldd-fZUuLgxP1Ls3gH-XddpPOfAuoDjkcAUqf29RW9qquV1DRbl1_EsUR06LlUpwLs3qD4-grp-8TswnmOPk4IqKbOsXEKZbgIYrGFvEkWUdqpC9WbZ6MEmtU88jciLBLHcq1fdwLzF580rPiOUTD0OpW1djjmIW19fcqICBQZim9xA' },
+      { id: 3, name: 'Sunny Meadow Sunflowers', cat: 'Sunflowers', price: 540, stock: 15, img: 'https://lh3.googleusercontent.com/aida/ALJJyrDVyAj9vkqmEolN5cR7RnWlFuLbaJ5yLe8Cayfxwbu8B8tkJugkSxpm3VqdjQOXtERL_3EeM0-F1R1nX6xRtgSQgA-qRwSpGdMbe5OaDuK2lsqCh23iczomDE3ZFLmPmUJhuoKTgoNJUc9mpHphKXRBOOdsYEWZUGcLBhAlO9K1aNYnSL6Jxso0q1vA5LrQUr3UlUuQK5F1vk0SaXL0Uw0Pno98xQnly6dKbO2WJgWXp0irnXq0QZpEJnEc' },
+      { id: 4, name: 'Ivory Phalaenopsis Orchid', cat: 'Orchids', price: 1450, stock: 3, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwXG8oJNdMINRime-_y-tE-lso9XmGRuj2PhzTGRiwOXsLRuw8iv-eGF52-5NQ8ek1bxX5T8IZqcfYNBpSHoXN_oIr3lncuBBIWiqnXlH_4lbs2m6J3wKn9GTNY6QDSL1-dIjDao6zUXrv-5RyYA35_K8Y7OxgVEBb5JDizc4HfDFH2lhvQLZGo36oayw5jRWNUF97gVcXCE8EeU0HmBpBqBPEjT-krL25Xhmd7zLJ2gmuZtjZnwYX' },
+      { id: 5, name: 'Casablanca White Lilies', cat: 'Lilies', price: 920, stock: 7, img: 'https://lh3.googleusercontent.com/aida/ALJJyrARF5VtPz5GohgoEAAS4qSodimuQaDCVJq4erRDvah6b7M7UD3PCF8J5gX8MzMmOS86TZ_nfRA_6RfkHZokl5ENRwvQYq_hu5SpVxaRG-mMz8G7rNYi-SUhPQJzxEL606JcU2S9VkRGKCpM2nhsj5awkAGzJsvHFvCqX-kkyTj1x261ljdBUopv6HMKZVs07O4EVUiPdabeIaRTj9sO2Ay4wtmmo9ZlzFQXxkG_DlAcptFGn-7SLA' },
+      { id: 6, name: 'Garden Meadow Luxe Bouquet', cat: 'Bouquets', price: 1180, stock: 9, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCrWxveJNOQwvZQilb3aMS-0xPboVQWLOrWbdbA2JglwR3NJDN5OYd246OmUndkrsy1AdJUFgPn2WjlJQGJ_WOpDCAw7bcw34Oeu3MSAKEMy4uoPavPHLAJ1Upr0tWFck16qqvKQhWs1XLI5sYR-9RS_-xAKBDuvlyg9Hd9A3L6i8L7f3SoaWX3UsirPQIwZeVjspMyNkHFdr3LGyd3gD6tjfAwl1mmIigmjIkLZdIvFqlFiDzhFJI' },
+      { id: 7, name: 'Crimson Velvet Roses', cat: 'Roses', price: 980, stock: 0, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4wjFcqhEzFirpcenp3vUynjJeIEdImawgTqFrJc-0Q7mzI1TA6ML-cx1G53TMDH8t6QbZCC9hp0qzlZzlJvHr0aqlw2CpzixrFNxTvbyrdHq9h-gdMBLb-S-ve_ICuDtoOvrrDH2WWUQGKEgJjCPx5qq1qZPO6vCSunQBzNT_Yv22-mlCP-L8JK8NLoUg38jw5sM0MSvqEZ8WYmp10OgpSjuBI5-5curzZ4f_G0UGmbazoE7W' }
+    ];
+
+    function filterProducts() {
+      var q1 = (document.getElementById('shop-search').value || '').toLowerCase();
+      var q2 = (document.getElementById('header-search').value || '').toLowerCase();
+      var query = q1 || q2;
+      var cat = document.querySelector('input[name="category"]:checked').value;
+      var maxPrice = Number(document.getElementById('price-range').value);
+      var sort = document.getElementById('sort-select').value;
+
+      var list = PRODUCTS.filter(function (p) {
+        return p.name.toLowerCase().indexOf(query) !== -1 && (cat === 'All' || p.cat === cat) && p.price <= maxPrice;
+      });
+
+      if (sort === 'price-asc') list.sort(function (a, b) { return a.price - b.price; });
+      if (sort === 'price-desc') list.sort(function (a, b) { return b.price - a.price; });
+      if (sort === 'name-asc') list.sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+      var grid = document.getElementById('product-grid');
+      var empty = document.getElementById('empty-results');
+      document.getElementById('results-count').textContent = 'Showing ' + list.length + ' floral arrangement' + (list.length === 1 ? '' : 's');
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.hidden = false;
+        return;
+      }
+      empty.hidden = true;
+      grid.innerHTML = list.map(function (p) {
+        var out = p.stock === 0;
+        var stockBadge = out
+          ? '<span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-error-container text-on-error-container">Out of Stock</span>'
+          : (p.stock <= 5
+            ? '<span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container">Low Stock (' + p.stock + ')</span>'
+            : '<span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-success-container text-on-success-container">In Stock (' + p.stock + ')</span>');
+
+        var actionBtn = out
+          ? '<button type="button" disabled class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-surface-container-high text-on-surface-variant font-label text-label-lg opacity-60 cursor-not-allowed"><span data-design-text-token="label-lg">Out of Stock</span></button>'
+          : '<button type="button" onclick="showToast(\'Added ' + p.name + ' to cart\')" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_bag</span><span data-design-text-token="label-lg">Add to Cart</span></button>';
+
+        return '<article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-surface-container-lowest overflow-hidden shadow-sm border border-outline-variant/50 flex flex-col">' +
+          '<div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">' +
+            '<a href="../product-details/ProductDetails.html" class="block w-full h-full"><img src="' + p.img + '" alt="' + p.name + '" class="w-full h-full object-cover' + (out ? ' opacity-75' : '') + '"></a>' +
+            (out ? '<span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Out of Stock</span>' : '') +
+            '<button type="button" aria-label="Add ' + p.name + ' to wishlist" onclick="showToast(\'Added to Wishlist\')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface-container-lowest/95 text-on-surface shadow-sm flex items-center justify-center hover:bg-pastel-pink hover:text-on-pastel-pink transition-colors"><span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span></button>' +
+          '</div>' +
+          '<div class="p-gutter-md flex flex-col flex-1 gap-gutter-xs">' +
+            '<span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">' + p.cat + '</span>' +
+            '<a href="../product-details/ProductDetails.html" class="hover:text-primary transition-colors"><h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">' + p.name + '</h3></a>' +
+            '<div class="flex items-center justify-between gap-gutter-sm mt-auto pt-2">' +
+              '<span data-design-text-token="title-md" class="font-title text-title-md text-primary tabular-nums">EGP ' + p.price.toLocaleString() + '</span>' +
+              stockBadge +
+            '</div>' +
+          '</div>' +
+          '<footer class="px-gutter-md pb-gutter-md pt-gutter-xs">' + actionBtn + '</footer>' +
+        '</article>';
+      }).join('');
+    }
+
+    function resetFilters() {
+      document.getElementById('shop-search').value = '';
+      document.getElementById('header-search').value = '';
+      document.querySelector('input[name="category"][value="All"]').checked = true;
+      document.getElementById('price-range').value = 2000;
+      document.getElementById('price-val').textContent = 'EGP 2,000';
+      document.getElementById('sort-select').value = 'featured';
+      filterProducts();
+    }
+
+    function showToast(msg) {
+      var t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.hidden = false;
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () { t.hidden = true; }, 2400);
+    }
+
+    filterProducts();
+  </script>
+
+
+</body></html>
