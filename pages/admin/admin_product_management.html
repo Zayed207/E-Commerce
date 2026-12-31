@@ -141,10 +141,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="flex-1 flex flex-col min-w-0">
       <header class="bg-surface-container-lowest border-b border-outline-variant/60 px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div>
-          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Product Management</h1>
-          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Add, edit, or remove floral arrangements. Products linked to pending orders cannot be deleted.</p>
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Product Management</h1>
+            <span id="prod-count" class="px-2.5 py-0.5 rounded-full bg-sage-mist text-on-sage-mist font-label text-label-sm tabular-nums">0 products</span>
+          </div>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Add, inspect, edit, or remove floral arrangements. Products linked to pending orders cannot be deleted.</p>
         </div>
-        <button type="button" onclick="openProductModal(&#39;add&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container shadow-sm">
+        <button id="add-prod-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
           <span>Add New Product</span>
         </button>
@@ -152,34 +155,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
         <!-- Search & Filter Bar -->
-        <div class="flex flex-col sm:flex-row gap-gutter-md items-stretch sm:items-center justify-between">
+        <div id="admin-prod-toolbar" hidden class="flex flex-col sm:flex-row gap-gutter-md items-stretch sm:items-center justify-between">
           <div class="relative flex-1 max-w-md">
+            <label for="admin-prod-search" class="sr-only">Search products</label>
             <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
-            <input id="admin-prod-search" type="search" placeholder="Search products..." oninput="filterAdminProducts()" class="w-full rounded-full bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-2 text-body-md focus:border-primary focus:ring-2 focus:ring-primary/20">
+            <input id="admin-prod-search" type="search" placeholder="Search by name, ID, category, or description..." class="w-full rounded-full bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-2 text-body-md focus-visible:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
           </div>
-          <select id="admin-prod-cat" onchange="filterAdminProducts()" class="rounded-full bg-surface-container-lowest border border-outline-variant px-gutter-md py-2 text-body-md">
-            <option value="All">All Categories</option>
-            <option value="Roses">Roses</option>
-            <option value="Tulips">Tulips</option>
-            <option value="Orchids">Orchids</option>
-            <option value="Lilies">Lilies</option>
-            <option value="Bouquets">Bouquets</option>
-          </select>
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <span id="prod-filter-summary" class="font-label text-label-md text-on-surface-variant tabular-nums"></span>
+            <label for="admin-prod-cat" class="sr-only">Filter by category</label>
+            <select id="admin-prod-cat" class="rounded-full bg-surface-container-lowest border border-outline-variant px-gutter-md py-2 text-body-md focus-visible:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="All">All Categories</option>
+            </select>
+          </div>
         </div>
 
-        <div id="srs-alert" hidden role="alert" class="rounded-lg bg-error-container text-on-error-container p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div id="srs-alert" hidden role="alert" aria-live="polite" class="rounded-lg bg-error-container text-on-error-container p-gutter-md flex items-center justify-between gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span>
+            <span id="srs-alert-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span>
             <span id="srs-alert-msg" class="font-body text-body-md"></span>
           </div>
-          <button type="button" onclick="this.parentElement.hidden=true" class="font-label text-label-md underline">Dismiss</button>
+          <button id="srs-alert-dismiss" type="button" class="font-label text-label-md underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current rounded">Dismiss</button>
+        </div>
+
+        <div id="prod-loading" role="status" aria-live="polite" class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-xl text-center text-on-surface-variant font-body text-body-md">
+          Loading products...
+        </div>
+
+        <div id="prod-load-error" hidden role="alert" class="rounded-xl bg-error-container text-on-error-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-title text-title-md">Unable to load products</h2>
+              <p id="prod-load-error-msg" class="font-body text-body-md mt-1"></p>
+            </div>
+          </div>
+          <button id="prod-retry-btn" type="button" class="px-gutter-md py-2 rounded-full bg-surface-container-lowest text-on-error-container font-label text-label-lg border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current shrink-0">Retry</button>
+        </div>
+
+        <div id="prod-empty" hidden class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[36px] text-on-surface-variant" aria-hidden="true">inventory_2</span>
+          <h2 id="prod-empty-title" class="font-title text-title-lg text-on-surface">No products yet</h2>
+          <p id="prod-empty-desc" class="font-body text-body-md text-on-surface-variant">Add your first product to populate the storefront catalog.</p>
+          <button id="prod-empty-action-btn" type="button" class="mt-2 inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">Add New Product</button>
         </div>
 
         <!-- Products Table -->
-        <div class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest border border-outline-variant/70 shadow-sm">
+        <div id="admin-prod-table-wrapper" hidden class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest border border-outline-variant/70 shadow-sm">
           <table class="w-full text-left border-collapse">
             <thead class="bg-surface-container-low border-b border-outline-variant/70">
               <tr>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">ID</th>
                 <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Product</th>
                 <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Category</th>
                 <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Price (EGP)</th>
@@ -195,107 +221,108 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Add/Edit Product Modal -->
-  <dialog id="product-modal" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-lg w-full backdrop:bg-on-surface/40">
+  <dialog id="product-modal" aria-labelledby="pm-title" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-xl w-full backdrop:bg-on-surface/40">
     <header class="flex items-start justify-between mb-gutter-md">
       <h2 id="pm-title" class="font-title text-title-lg text-on-surface">Add New Product</h2>
-      <button type="button" onclick="document.getElementById(&#39;product-modal&#39;).close()" aria-label="Close dialog" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      <button id="pm-close-btn" type="button" aria-label="Close dialog" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
     </header>
-    <div id="pm-error" hidden class="mb-gutter-md rounded-md bg-error-container text-on-error-container p-gutter-sm font-body text-body-md">Please fill in all fields with valid positive values.</div>
-    <form onsubmit="saveProduct(event)" class="flex flex-col gap-gutter-md" novalidate>
-      <label class="flex flex-col gap-1"><span class="font-label text-label-md">Product Name *</span><input id="pm-name" type="text" placeholder="e.g. Velvet Blush Rose Bouquet" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
-      <div class="grid grid-cols-2 gap-gutter-md">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Category *</span><select id="pm-cat" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"><option>Roses</option><option>Tulips</option><option>Sunflowers</option><option>Orchids</option><option>Lilies</option><option>Bouquets</option></select></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Price (EGP) *</span><input id="pm-price" type="number" min="1" placeholder="850" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+    <div id="pm-error" hidden role="alert" class="mb-gutter-md rounded-md bg-error-container text-on-error-container p-gutter-sm font-body text-body-md"></div>
+    <form id="product-form" class="flex flex-col gap-gutter-md" novalidate>
+      <div id="pm-id-row" hidden class="flex items-center gap-gutter-sm rounded-md bg-surface-container-low px-3 py-2 text-label-md">
+        <span class="font-label text-on-surface-variant">Product ID:</span>
+        <span id="pm-id-display" class="font-mono text-mono-md text-primary"></span>
       </div>
-      <div class="grid grid-cols-2 gap-gutter-md">
-        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Stock Quantity *</span><input id="pm-stock" type="number" min="0" placeholder="18" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
-        <label class="flex flex-col gap-1"><span class="font-label text-label-md">Product Image</span><input id="pm-img" type="text" value="../../images/flower_roses.jpg" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+
+      <div class="flex flex-col gap-1">
+        <label for="pm-name" class="font-label text-label-md">Product Name * <span class="text-on-surface-variant font-normal">(2–60 characters)</span></label>
+        <input id="pm-name" name="name" type="text" autocomplete="off" aria-describedby="pm-name-error" aria-invalid="false" placeholder="e.g. Velvet Blush Rose Bouquet" class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        <p id="pm-name-error" hidden role="alert" class="text-error font-body text-label-md"></p>
       </div>
-      <label class="flex flex-col gap-1"><span class="font-label text-label-md">Description *</span><textarea id="pm-desc" rows="2" placeholder="Freshly hand-tied arrangement..." class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></textarea></label>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <label for="pm-cat" class="font-label text-label-md">Category *</label>
+          <select id="pm-cat" name="categoryId" aria-describedby="pm-cat-error" aria-invalid="false" class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary"></select>
+          <p id="pm-cat-error" hidden role="alert" class="text-error font-body text-label-md"></p>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="pm-price" class="font-label text-label-md">Price (EGP) * <span class="text-on-surface-variant font-normal">(max 2 decimals)</span></label>
+          <input id="pm-price" name="price" type="text" inputmode="decimal" aria-describedby="pm-price-error" aria-invalid="false" placeholder="e.g. 450.00" class="rounded-md border border-outline-variant px-3 py-2 text-body-md tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          <p id="pm-price-error" hidden role="alert" class="text-error font-body text-label-md"></p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <div class="flex flex-col gap-1">
+          <label for="pm-stock" class="font-label text-label-md">Stock Quantity * <span class="text-on-surface-variant font-normal">(whole number ≥ 0)</span></label>
+          <input id="pm-stock" name="stockQuantity" type="text" inputmode="numeric" aria-describedby="pm-stock-error" aria-invalid="false" placeholder="e.g. 12" class="rounded-md border border-outline-variant px-3 py-2 text-body-md tabular-nums focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+          <p id="pm-stock-error" hidden role="alert" class="text-error font-body text-label-md"></p>
+        </div>
+        <div class="flex flex-col gap-1">
+          <label for="pm-img" class="font-label text-label-md">Product Image *</label>
+          <select id="pm-img" name="image" aria-describedby="pm-img-error pm-img-path" aria-invalid="false" class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary"></select>
+          <p id="pm-img-error" hidden role="alert" class="text-error font-body text-label-md"></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-md rounded-md bg-surface-container-low border border-outline-variant/60 p-gutter-sm">
+        <div class="w-14 h-14 rounded-md bg-surface-container border border-outline-variant/50 overflow-hidden flex items-center justify-center shrink-0">
+          <img id="pm-img-preview" hidden alt="Selected product preview" class="w-full h-full object-cover">
+          <span id="pm-img-fallback" class="material-symbols-outlined text-[22px] text-on-surface-variant" aria-hidden="true">image</span>
+        </div>
+        <div class="min-w-0">
+          <p class="font-label text-label-sm text-on-surface-variant">Local image path</p>
+          <p id="pm-img-path" class="font-mono text-mono-md text-on-surface break-all">No image selected</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label for="pm-desc" class="font-label text-label-md">Description * <span class="text-on-surface-variant font-normal">(5–250 characters)</span></label>
+        <textarea id="pm-desc" name="description" rows="3" aria-describedby="pm-desc-error" aria-invalid="false" placeholder="Freshly hand-tied arrangement..." class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary"></textarea>
+        <p id="pm-desc-error" hidden role="alert" class="text-error font-body text-label-md"></p>
+      </div>
+
       <footer class="flex justify-end gap-gutter-sm pt-2">
-        <button type="button" onclick="document.getElementById(&#39;product-modal&#39;).close()" class="px-gutter-md py-2 rounded-full border border-outline-variant font-label text-label-lg">Cancel</button>
-        <button type="submit" class="px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Save Product</button>
+        <button id="pm-cancel-btn" type="button" class="px-gutter-md py-2 rounded-full border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Cancel</button>
+        <button id="pm-save-btn" type="submit" class="px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Save Product</button>
       </footer>
     </form>
   </dialog>
 
-  <!-- Delete Confirmation Modal -->
-  <dialog id="delete-modal" role="alertdialog" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-md w-full backdrop:bg-on-surface/40">
-    <h2 class="font-title text-title-lg text-on-surface mb-2">Delete Product?</h2>
-    <p id="del-desc" class="font-body text-body-md text-on-surface-variant mb-gutter-lg">Deleting this product removes it from customer carts and wishlists while keeping historical order details intact.</p>
-    <footer class="flex justify-end gap-gutter-sm">
-      <button type="button" onclick="document.getElementById(&#39;delete-modal&#39;).close()" class="px-gutter-md py-2 rounded-full border border-outline-variant font-label text-label-lg">Cancel</button>
-      <button type="button" onclick="confirmDelete()" class="px-gutter-lg py-2 rounded-full bg-error text-on-error font-label text-label-lg">Delete Product</button>
+  <!-- Inspect Product (All 7 Fields) Modal -->
+  <dialog id="product-view-modal" aria-labelledby="pv-title" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-lg w-full backdrop:bg-on-surface/40">
+    <header class="flex items-start justify-between mb-gutter-md">
+      <h2 id="pv-title" class="font-title text-title-lg text-on-surface">Product Details</h2>
+      <button id="pv-close-btn" type="button" aria-label="Close product details" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
+    </header>
+    <div id="pv-image-container" class="mb-gutter-md"></div>
+    <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md text-body-md">
+      <div><dt class="font-label text-label-sm text-on-surface-variant">ID</dt><dd id="pv-id" class="font-mono text-mono-md text-on-surface"></dd></div>
+      <div><dt class="font-label text-label-sm text-on-surface-variant">Name</dt><dd id="pv-name" class="font-title text-title-md text-on-surface"></dd></div>
+      <div><dt class="font-label text-label-sm text-on-surface-variant">Category</dt><dd id="pv-category" class="text-on-surface"></dd></div>
+      <div><dt class="font-label text-label-sm text-on-surface-variant">Price (EGP)</dt><dd id="pv-price" class="font-title text-title-md text-primary tabular-nums"></dd></div>
+      <div><dt class="font-label text-label-sm text-on-surface-variant">Stock Quantity</dt><dd id="pv-stock" class="text-on-surface tabular-nums"></dd></div>
+      <div class="sm:col-span-2"><dt class="font-label text-label-sm text-on-surface-variant">Local Image Path</dt><dd id="pv-image-path" class="font-mono text-mono-md text-on-surface break-all"></dd></div>
+      <div class="sm:col-span-2"><dt class="font-label text-label-sm text-on-surface-variant">Description</dt><dd id="pv-desc" class="text-on-surface"></dd></div>
+    </dl>
+    <footer class="flex justify-end gap-gutter-sm pt-gutter-lg">
+      <button id="pv-done-btn" type="button" class="px-gutter-md py-2 rounded-full border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Close</button>
+      <button id="pv-edit-btn" type="button" class="px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Edit Product</button>
     </footer>
   </dialog>
 
-  <script data-stitch-original-script="8407d90b66592974===../../images/flower_roses.jpg|||0561ae1d4175a047===../../images/flower_tulips.jpg|||063e22746f948cb4===../../images/flower_orchids.jpg|||93384b639697b4e9===../../images/flower_lilies.jpg|||8407d90b66592974===../../images/flower_roses.jpg">
-    var ITEMS = [
-      { id: 1, name: 'Velvet Blush Rose Bouquet', cat: 'Roses', price: 850, stock: 18, pendingOrder: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4wjFcqhEzFirpcenp3vUynjJeIEdImawgTqFrJc-0Q7mzI1TA6ML-cx1G53TMDH8t6QbZCC9hp0qzlZzlJvHr0aqlw2CpzixrFNxTvbyrdHq9h-gdMBLb-S-ve_ICuDtoOvrrDH2WWUQGKEgJjCPx5qq1qZPO6vCSunQBzNT_Yv22-mlCP-L8JK8NLoUg38jw5sM0MSvqEZ8WYmp10OgpSjuBI5-5curzZ4f_G0UGmbazoE7W' },
-      { id: 2, name: 'Pastel Morning Tulips', cat: 'Tulips', price: 720, stock: 12, pendingOrder: true, img: 'https://lh3.googleusercontent.com/aida/ALJJyrBcBLwIUsxiaJHYQAB6ELa1u10HhPx7fXUfKUZ9uQx5V5l9fPDJxjnIKcMOP1XitCERw_Lldd-fZUuLgxP1Ls3gH-XddpPOfAuoDjkcAUqf29RW9qquV1DRbl1_EsUR06LlUpwLs3qD4-grp-8TswnmOPk4IqKbOsXEKZbgIYrGFvEkWUdqpC9WbZ6MEmtU88jciLBLHcq1fdwLzF580rPiOUTD0OpW1djjmIW19fcqICBQZim9xA' },
-      { id: 3, name: 'Ivory Phalaenopsis Orchid', cat: 'Orchids', price: 1450, stock: 3, pendingOrder: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrCwXG8oJNdMINRime-_y-tE-lso9XmGRuj2PhzTGRiwOXsLRuw8iv-eGF52-5NQ8ek1bxX5T8IZqcfYNBpSHoXN_oIr3lncuBBIWiqnXlH_4lbs2m6J3wKn9GTNY6QDSL1-dIjDao6zUXrv-5RyYA35_K8Y7OxgVEBb5JDizc4HfDFH2lhvQLZGo36oayw5jRWNUF97gVcXCE8EeU0HmBpBqBPEjT-krL25Xhmd7zLJ2gmuZtjZnwYX' },
-      { id: 4, name: 'Casablanca White Lilies', cat: 'Lilies', price: 920, stock: 7, pendingOrder: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrARF5VtPz5GohgoEAAS4qSodimuQaDCVJq4erRDvah6b7M7UD3PCF8J5gX8MzMmOS86TZ_nfRA_6RfkHZokl5ENRwvQYq_hu5SpVxaRG-mMz8G7rNYi-SUhPQJzxEL606JcU2S9VkRGKCpM2nhsj5awkAGzJsvHFvCqX-kkyTj1x261ljdBUopv6HMKZVs07O4EVUiPdabeIaRTj9sO2Ay4wtmmo9ZlzFQXxkG_DlAcptFGn-7SLA' },
-      { id: 5, name: 'Crimson Velvet Roses', cat: 'Roses', price: 980, stock: 0, pendingOrder: false, img: 'https://lh3.googleusercontent.com/aida/ALJJyrA4wjFcqhEzFirpcenp3vUynjJeIEdImawgTqFrJc-0Q7mzI1TA6ML-cx1G53TMDH8t6QbZCC9hp0qzlZzlJvHr0aqlw2CpzixrFNxTvbyrdHq9h-gdMBLb-S-ve_ICuDtoOvrrDH2WWUQGKEgJjCPx5qq1qZPO6vCSunQBzNT_Yv22-mlCP-L8JK8NLoUg38jw5sM0MSvqEZ8WYmp10OgpSjuBI5-5curzZ4f_G0UGmbazoE7W' }
-    ];
-    var pendingDeleteId = null;
+  <!-- Delete Confirmation Modal -->
+  <dialog id="delete-modal" role="alertdialog" aria-labelledby="del-title" aria-describedby="del-desc" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-md w-full backdrop:bg-on-surface/40">
+    <h2 id="del-title" class="font-title text-title-lg text-on-surface mb-2">Delete Product?</h2>
+    <p id="del-desc" class="font-body text-body-md text-on-surface-variant mb-gutter-md">Deleting this product removes it from customer carts and wishlists while keeping historical order details intact.</p>
+    <div id="del-error" hidden role="alert" class="mb-gutter-md rounded-md bg-error-container text-on-error-container p-gutter-sm font-body text-body-md"></div>
+    <footer class="flex justify-end gap-gutter-sm">
+      <button id="del-cancel-btn" type="button" class="px-gutter-md py-2 rounded-full border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Cancel</button>
+      <button id="del-confirm-btn" type="button" class="px-gutter-lg py-2 rounded-full bg-error text-on-error font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-1">Delete Product</button>
+    </footer>
+  </dialog>
 
-    function filterAdminProducts() {
-      var q = (document.getElementById('admin-prod-search').value || '').toLowerCase();
-      var cat = document.getElementById('admin-prod-cat').value;
-      var rows = ITEMS.filter(function (i) { return i.name.toLowerCase().indexOf(q) !== -1 && (cat === 'All' || i.cat === cat); });
-      document.getElementById('admin-prod-body').innerHTML = rows.map(function (i) {
-        return '<tr class="hover:bg-surface-container-low/50">' +
-          '<td class="px-gutter-md py-3.5"><div class="flex items-center gap-gutter-sm"><img src="' + i.img + '" alt="' + i.name + '" class="w-10 h-10 rounded-md object-cover"><span class="font-title text-title-md">' + i.name + '</span></div></td>' +
-          '<td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">' + i.cat + '</td>' +
-          '<td class="px-gutter-md py-3.5 font-title text-title-md text-primary tabular-nums">EGP ' + i.price.toLocaleString() + '</td>' +
-          '<td class="px-gutter-md py-3.5 tabular-nums font-body text-body-md">' + i.stock + '</td>' +
-          '<td class="px-gutter-md py-3.5 text-right"><div class="inline-flex gap-gutter-xs">' +
-            '<button type="button" onclick="openProductModal(\'edit\', ' + i.id + ')" class="px-3 py-1.5 rounded-full border border-outline-variant font-label text-label-md hover:bg-surface-container-low">Edit</button>' +
-            '<button type="button" onclick="requestDelete(' + i.id + ')" class="px-3 py-1.5 rounded-full border border-outline-variant text-error font-label text-label-md hover:bg-error-container">Delete</button>' +
-          '</div></td></tr>';
-      }).join('');
-    }
-    function openProductModal(mode, id) {
-      document.getElementById('pm-error').hidden = true;
-      document.getElementById('pm-title').textContent = mode === 'edit' ? 'Edit Product' : 'Add New Product';
-      if (mode === 'edit') {
-        var item = ITEMS.find(function (x) { return x.id === id; });
-        document.getElementById('pm-name').value = item.name;
-        document.getElementById('pm-cat').value = item.cat;
-        document.getElementById('pm-price').value = item.price;
-        document.getElementById('pm-stock').value = item.stock;
-      } else {
-        document.getElementById('pm-name').value = '';
-        document.getElementById('pm-price').value = '';
-        document.getElementById('pm-stock').value = '';
-      }
-      document.getElementById('product-modal').showModal();
-    }
-    function saveProduct(e) {
-      e.preventDefault();
-      var name = document.getElementById('pm-name').value.trim();
-      var price = Number(document.getElementById('pm-price').value);
-      var stock = Number(document.getElementById('pm-stock').value);
-      if (!name || price <= 0 || stock < 0) { document.getElementById('pm-error').hidden = false; return; }
-      document.getElementById('product-modal').close();
-    }
-    function requestDelete(id) {
-      var item = ITEMS.find(function (x) { return x.id === id; });
-      if (item.pendingOrder) {
-        document.getElementById('srs-alert-msg').textContent = 'Cannot delete "' + item.name + '" because it is linked to a Pending customer order.';
-        document.getElementById('srs-alert').hidden = false;
-        return;
-      }
-      pendingDeleteId = id;
-      document.getElementById('delete-modal').showModal();
-    }
-    function confirmDelete() {
-      ITEMS = ITEMS.filter(function (x) { return x.id !== pendingDeleteId; });
-      document.getElementById('delete-modal').close();
-      filterAdminProducts();
-    }
-    filterAdminProducts();
-  </script>
+  <script type="module" src="../../js/products.js"></script>
 
 
 </body></html>
