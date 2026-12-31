@@ -144,10 +144,83 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </header>
 
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
-        <div class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest border border-outline-variant/70 shadow-sm">
+        <!-- Summary Cards -->
+        <div id="stock-summary" hidden class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Total Products</p>
+            <p id="stock-stat-total" class="font-headline text-headline-md text-on-surface tabular-nums mt-1">0</p>
+          </div>
+          <div class="rounded-xl bg-error-container/40 border border-outline-variant/70 p-gutter-md">
+            <p class="font-label text-label-sm text-on-error-container">Out of Stock (0)</p>
+            <p id="stock-stat-out" class="font-headline text-headline-md text-on-error-container tabular-nums mt-1">0</p>
+          </div>
+          <div class="rounded-xl bg-warning-container/50 border border-outline-variant/70 p-gutter-md">
+            <p class="font-label text-label-sm text-on-warning-container">Low Stock (1–5)</p>
+            <p id="stock-stat-low" class="font-headline text-headline-md text-on-warning-container tabular-nums mt-1">0</p>
+          </div>
+          <div class="rounded-xl bg-success-container/50 border border-outline-variant/70 p-gutter-md">
+            <p class="font-label text-label-sm text-on-success-container">Healthy (&gt; 5)</p>
+            <p id="stock-stat-healthy" class="font-headline text-headline-md text-on-success-container tabular-nums mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div id="stock-toolbar" hidden class="flex flex-col sm:flex-row gap-gutter-md items-stretch sm:items-center justify-between">
+          <div class="relative flex-1 max-w-md">
+            <label for="stock-search" class="sr-only">Search inventory</label>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="stock-search" type="search" placeholder="Search by product name, ID, or category..." class="w-full rounded-full bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-2 text-body-md focus-visible:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <label for="stock-cat-filter" class="sr-only">Filter by category</label>
+            <select id="stock-cat-filter" class="rounded-full bg-surface-container-lowest border border-outline-variant px-gutter-md py-2 text-body-md focus-visible:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="All">All Categories</option>
+            </select>
+            <label for="stock-status-filter" class="sr-only">Filter by stock status</label>
+            <select id="stock-status-filter" class="rounded-full bg-surface-container-lowest border border-outline-variant px-gutter-md py-2 text-body-md focus-visible:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="All">All Statuses</option>
+              <option value="out">Out of Stock</option>
+              <option value="low">Low Stock</option>
+              <option value="healthy">Healthy</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="stock-alert" hidden role="alert" aria-live="polite" class="rounded-lg bg-error-container text-on-error-container p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="stock-alert-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span>
+            <span id="stock-alert-msg" class="font-body text-body-md"></span>
+          </div>
+          <button id="stock-alert-dismiss" type="button" class="font-label text-label-md underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current rounded">Dismiss</button>
+        </div>
+
+        <div id="stock-loading" role="status" aria-live="polite" class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-xl text-center text-on-surface-variant font-body text-body-md">
+          Loading inventory...
+        </div>
+
+        <div id="stock-load-error" hidden role="alert" class="rounded-xl bg-error-container text-on-error-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-title text-title-md">Unable to load inventory</h2>
+              <p id="stock-load-error-msg" class="font-body text-body-md mt-1"></p>
+            </div>
+          </div>
+          <button id="stock-retry-btn" type="button" class="px-gutter-md py-2 rounded-full bg-surface-container-lowest text-on-error-container font-label text-label-lg border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current shrink-0">Retry</button>
+        </div>
+
+        <div id="stock-empty" hidden class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[36px] text-on-surface-variant" aria-hidden="true">warehouse</span>
+          <h2 id="stock-empty-title" class="font-title text-title-lg text-on-surface">No matching products</h2>
+          <p id="stock-empty-desc" class="font-body text-body-md text-on-surface-variant">Try clearing your search or changing the filters.</p>
+          <button id="stock-empty-clear-btn" type="button" class="mt-2 px-gutter-lg py-2 rounded-full border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Clear Filters</button>
+        </div>
+
+        <div id="stock-table-wrapper" hidden class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest border border-outline-variant/70 shadow-sm">
           <table class="w-full text-left border-collapse">
             <thead class="bg-surface-container-low border-b border-outline-variant/70">
               <tr>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">ID</th>
                 <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Product</th>
                 <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Category</th>
                 <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Status</th>
@@ -167,45 +240,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <span id="toast-msg" class="font-label text-label-lg"></span>
   </div>
 
-  <script>
-    var STOCK = [
-      { id: 1, name: 'Crimson Velvet Roses', cat: 'Roses', qty: 0 },
-      { id: 2, name: 'Ivory Phalaenopsis Orchid', cat: 'Orchids', qty: 3 },
-      { id: 3, name: 'Casablanca White Lilies', cat: 'Lilies', qty: 4 },
-      { id: 4, name: 'Pastel Morning Tulips', cat: 'Tulips', qty: 12 },
-      { id: 5, name: 'Velvet Blush Rose Bouquet', cat: 'Roses', qty: 18 }
-    ];
-    function renderStock() {
-      document.getElementById('stock-body').innerHTML = STOCK.map(function (s) {
-        var badge = s.qty === 0
-          ? '<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Out of Stock</span>'
-          : (s.qty <= 5
-            ? '<span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Low Stock</span>'
-            : '<span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Healthy</span>');
-        var rowBg = s.qty === 0 ? 'bg-error-container/20' : (s.qty <= 5 ? 'bg-warning-container/20' : '');
-        return '<tr class="' + rowBg + '">' +
-          '<td class="px-gutter-md py-4 font-title text-title-md">' + s.name + '</td>' +
-          '<td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant">' + s.cat + '</td>' +
-          '<td class="px-gutter-md py-4">' + badge + '</td>' +
-          '<td class="px-gutter-md py-4 font-title text-title-md tabular-nums">' + s.qty + '</td>' +
-          '<td class="px-gutter-md py-4 text-right"><div class="inline-flex items-center gap-gutter-xs">' +
-            '<input id="sq-' + s.id + '" type="number" min="0" value="' + s.qty + '" class="w-20 rounded-md border border-outline-variant px-2 py-1 text-body-md tabular-nums">' +
-            '<button type="button" onclick="updateStock(' + s.id + ')" class="px-3 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md hover:bg-primary-container">Update</button>' +
-          '</div></td></tr>';
-      }).join('');
-    }
-    function updateStock(id) {
-      var val = Math.max(0, Number(document.getElementById('sq-' + id).value));
-      var item = STOCK.find(function (x) { return x.id === id; });
-      item.qty = val;
-      renderStock();
-      var t = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = 'Updated ' + item.name + ' stock to ' + val;
-      t.hidden = false;
-      setTimeout(function () { t.hidden = true; }, 2200);
-    }
-    renderStock();
-  </script>
+  <script type="module" src="../../js/products.js"></script>
 
 
 </body></html>

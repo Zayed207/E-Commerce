@@ -38,7 +38,7 @@
     {
         "id": 5,
         "name": "Pink Tulip Bunch",
-        "image": "assets/images/Tulips/tulip-01.jpg",
+        "image": "assets/images/Tulips/tulips-01.jpg",
         "categoryId": 2,
         "price": 390,
         "description": "Fresh pink tulips arranged in a lovely and minimal bunch.",
@@ -47,7 +47,7 @@
     {
         "id": 6,
         "name": "Yellow Sunshine Tulips",
-        "image": "assets/images/Tulips/tulip-02.jpg",
+        "image": "assets/images/Tulips/tulips-02.jpg",
         "categoryId": 2,
         "price": 410,
         "description": "Bright yellow tulips that add a joyful touch to any space.",
@@ -56,7 +56,7 @@
     {
         "id": 7,
         "name": "Purple Dream Tulips",
-        "image": "assets/images/Tulips/tulip-03.jpg",
+        "image": "assets/images/Tulips/tulips-03.jpg",
         "categoryId": 2,
         "price": 430,
         "description": "Beautiful purple tulips arranged for a graceful floral gift.",
@@ -65,7 +65,7 @@
     {
         "id": 8,
         "name": "Mixed Color Tulips",
-        "image": "assets/images/Tulips/tulip-04.jpg",
+        "image": "assets/images/Tulips/tulips-04.jpg",
         "categoryId": 2,
         "price": 450,
         "description": "A colorful mix of tulips that makes every occasion brighter.",
@@ -74,7 +74,7 @@
     {
         "id": 9,
         "name": "Golden Sunflowers",
-        "image": "assets/images/Sunflowers/Sunflower-01.jpg",
+        "image": "assets/images/Sunflowers/Sunflowers-01.jpg",
         "categoryId": 3,
         "price": 350,
         "description": "A cheerful arrangement of golden sunflowers full of warmth and energy.",
@@ -83,7 +83,7 @@
     {
         "id": 10,
         "name": "Sunflower Garden",
-        "image": "assets/images/Sunflowers/Sunflower-02.jpg",
+        "image": "assets/images/Sunflowers/Sunflowers-02.jpg",
         "categoryId": 3,
         "price": 380,
         "description": "A bright sunflower arrangement inspired by a summer garden.",
@@ -92,7 +92,7 @@
     {
         "id": 11,
         "name": "Mini Sunflower Bunch",
-        "image": "assets/images/Sunflowers/Sunflower-03.jpg",
+        "image": "assets/images/Sunflowers/Sunflowers-03.jpg",
         "categoryId": 3,
         "price": 260,
         "description": "A small and charming bunch of sunflowers for a simple thoughtful gift.",
@@ -101,7 +101,7 @@
     {
         "id": 12,
         "name": "Purple Orchid Grace",
-        "image": "assets/images/Orchids/Orchid-01.jpg",
+        "image": "assets/images/Orchids/Orchids-01.jpg",
         "categoryId": 4,
         "price": 520,
         "description": "A graceful purple orchid arrangement with a refined and modern look.",
@@ -110,7 +110,7 @@
     {
         "id": 13,
         "name": "White Orchid Charm",
-        "image": "assets/images/Orchids/Orchid-02.jpg",
+        "image": "assets/images/Orchids/Orchids-02.jpg",
         "categoryId": 4,
         "price": 550,
         "description": "Elegant white orchids that make a sophisticated gift or decoration.",
@@ -119,7 +119,7 @@
     {
         "id": 14,
         "name": "Pink Orchid Delight",
-        "image": "assets/images/Orchids/Orchid-03.jpg",
+        "image": "assets/images/Orchids/Orchids-03.jpg",
         "categoryId": 4,
         "price": 530,
         "description": "Delicate pink orchids arranged to create a soft and charming display.",
@@ -155,7 +155,7 @@
     {
         "id": 18,
         "name": "Romantic Mixed Bouquet",
-        "image": "assets/images/Bouquets/Bouquet-01.jpg",
+        "image": "assets/images/Bouquets/bouquets-01.jpg",
         "categoryId": 6,
         "price": 650,
         "description": "A romantic mix of seasonal flowers wrapped in elegant floral paper.",
@@ -164,7 +164,7 @@
     {
         "id": 19,
         "name": "Pastel Garden Bouquet",
-        "image": "assets/images/Bouquets/Bouquet-02.jpg",
+        "image": "assets/images/Bouquets/Bouquets-02.jpg",
         "categoryId": 6,
         "price": 620,
         "description": "A soft pastel bouquet designed for birthdays and thoughtful surprises.",
@@ -173,7 +173,7 @@
     {
         "id": 20,
         "name": "Colorful Celebration Bouquet",
-        "image": "assets/images/Bouquets/Bouquet-03.jpg",
+        "image": "assets/images/Bouquets/Bouquets-03.jpg",
         "categoryId": 6,
         "price": 680,
         "description": "A vibrant bouquet that brings color and happiness to celebrations.",
@@ -182,7 +182,7 @@
     {
         "id": 21,
         "name": "Elegant White Bouquet",
-        "image": "assets/images/Bouquets/Bouquet-04.jpg",
+        "image": "assets/images/Bouquets/Bouquets-04.jpg",
         "categoryId": 6,
         "price": 640,
         "description": "A refined white floral bouquet for elegant occasions.",
