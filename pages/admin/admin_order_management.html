@@ -144,7 +144,75 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </header>
 
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
-        <div class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest border border-outline-variant/70 shadow-sm">
+        <!-- Summary Cards -->
+        <div id="orders-summary" hidden class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+          <div class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-md">
+            <p class="font-label text-label-sm text-on-surface-variant">Total Orders</p>
+            <p id="orders-stat-total" class="font-headline text-headline-md text-on-surface tabular-nums mt-1">0</p>
+          </div>
+          <div class="rounded-xl bg-warning-container/50 border border-outline-variant/70 p-gutter-md">
+            <p class="font-label text-label-sm text-on-warning-container">Pending</p>
+            <p id="orders-stat-pending" class="font-headline text-headline-md text-on-warning-container tabular-nums mt-1">0</p>
+          </div>
+          <div class="rounded-xl bg-success-container/50 border border-outline-variant/70 p-gutter-md">
+            <p class="font-label text-label-sm text-on-success-container">Confirmed</p>
+            <p id="orders-stat-confirmed" class="font-headline text-headline-md text-on-success-container tabular-nums mt-1">0</p>
+          </div>
+          <div class="rounded-xl bg-error-container/40 border border-outline-variant/70 p-gutter-md">
+            <p class="font-label text-label-sm text-on-error-container">Rejected</p>
+            <p id="orders-stat-rejected" class="font-headline text-headline-md text-on-error-container tabular-nums mt-1">0</p>
+          </div>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div id="orders-toolbar" hidden class="flex flex-col sm:flex-row gap-gutter-md items-stretch sm:items-center justify-between">
+          <div class="relative flex-1 max-w-md">
+            <label for="orders-search" class="sr-only">Search orders</label>
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+            <input id="orders-search" type="search" placeholder="Search by order ID, customer, or product..." class="w-full rounded-full bg-surface-container-lowest border border-outline-variant pl-10 pr-gutter-md py-2 text-body-md focus-visible:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <label for="orders-status-filter" class="sr-only">Filter by status</label>
+            <select id="orders-status-filter" class="rounded-full bg-surface-container-lowest border border-outline-variant px-gutter-md py-2 text-body-md focus-visible:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20">
+              <option value="All">All Statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Confirmed">Confirmed</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="orders-alert" hidden role="alert" aria-live="polite" class="rounded-lg bg-error-container text-on-error-container p-gutter-md flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span id="orders-alert-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span>
+            <span id="orders-alert-msg" class="font-body text-body-md"></span>
+          </div>
+          <button id="orders-alert-dismiss" type="button" class="font-label text-label-md underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current rounded shrink-0">Dismiss</button>
+        </div>
+
+        <div id="orders-loading" role="status" aria-live="polite" class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-xl text-center text-on-surface-variant font-body text-body-md">
+          Loading orders...
+        </div>
+
+        <div id="orders-load-error" hidden role="alert" class="rounded-xl bg-error-container text-on-error-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-title text-title-md">Unable to load orders</h2>
+              <p id="orders-load-error-msg" class="font-body text-body-md mt-1"></p>
+            </div>
+          </div>
+          <button id="orders-retry-btn" type="button" class="px-gutter-md py-2 rounded-full bg-surface-container-lowest text-on-error-container font-label text-label-lg border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current shrink-0">Retry</button>
+        </div>
+
+        <div id="orders-empty" hidden class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[36px] text-on-surface-variant" aria-hidden="true">receipt_long</span>
+          <h2 id="orders-empty-title" class="font-title text-title-lg text-on-surface">No orders yet</h2>
+          <p id="orders-empty-desc" class="font-body text-body-md text-on-surface-variant">Customer orders will appear here once submitted from checkout.</p>
+          <button id="orders-empty-clear-btn" type="button" hidden class="mt-2 px-gutter-lg py-2 rounded-full border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">Clear Filters</button>
+        </div>
+
+        <div id="orders-table-wrapper" hidden class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest border border-outline-variant/70 shadow-sm">
           <table class="w-full text-left border-collapse">
             <thead class="bg-surface-container-low border-b border-outline-variant/70">
               <tr>
@@ -164,13 +232,45 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Order Details Modal -->
-  <dialog id="admin-order-modal" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-lg w-full backdrop:bg-on-surface/40">
-    <header class="flex items-start justify-between mb-gutter-md">
-      <div><h2 id="ao-id" class="font-title text-title-lg"></h2><p id="ao-meta" class="font-body text-body-md text-on-surface-variant"></p></div>
-      <button type="button" onclick="document.getElementById(&#39;admin-order-modal&#39;).close()" aria-label="Close dialog" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+  <dialog id="admin-order-modal" aria-labelledby="ao-id" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-2xl w-full backdrop:bg-on-surface/40">
+    <header class="flex items-start justify-between gap-gutter-md mb-gutter-md">
+      <div>
+        <div class="flex items-center gap-gutter-sm flex-wrap">
+          <h2 id="ao-id" class="font-title text-title-lg text-on-surface"></h2>
+          <span id="ao-status" class="px-2.5 py-1 rounded-full font-label text-label-sm"></span>
+        </div>
+        <p id="ao-meta" class="font-body text-label-md text-on-surface-variant mt-0.5"></p>
+        <p id="ao-customer" class="font-body text-body-md text-on-surface mt-1"></p>
+      </div>
+      <button id="ao-close-btn" type="button" aria-label="Close dialog" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
     </header>
-    <div id="ao-items" class="rounded-md bg-surface-container-low p-gutter-md mb-gutter-lg font-body text-body-md"></div>
-    <footer class="flex justify-end"><button type="button" onclick="document.getElementById(&#39;admin-order-modal&#39;).close()" class="px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Close</button></footer>
+
+    <div id="ao-alert" hidden role="alert" class="mb-gutter-md rounded-md bg-error-container text-on-error-container p-gutter-sm font-body text-body-md"></div>
+
+    <div class="w-full overflow-x-auto rounded-lg border border-outline-variant/70 mb-gutter-md">
+      <table class="w-full text-left border-collapse text-body-md">
+        <thead class="bg-surface-container-low border-b border-outline-variant/70">
+          <tr>
+            <th scope="col" class="px-3 py-2 font-label text-label-sm text-on-surface-variant">Product</th>
+            <th scope="col" class="px-3 py-2 font-label text-label-sm text-on-surface-variant text-right">Qty</th>
+            <th scope="col" class="px-3 py-2 font-label text-label-sm text-on-surface-variant text-right">Unit Price</th>
+            <th scope="col" class="px-3 py-2 font-label text-label-sm text-on-surface-variant text-right">Subtotal</th>
+          </tr>
+        </thead>
+        <tbody id="ao-lines-body" class="divide-y divide-outline-variant/50"></tbody>
+      </table>
+    </div>
+
+    <div class="flex items-center justify-between px-3 py-2.5 rounded-md bg-surface-container-low mb-gutter-lg">
+      <span class="font-label text-label-lg text-on-surface-variant">Order Total</span>
+      <span id="ao-total" class="font-title text-title-lg text-primary tabular-nums"></span>
+    </div>
+
+    <footer class="flex flex-wrap justify-end gap-gutter-sm">
+      <button id="ao-reject-btn" type="button" hidden class="px-gutter-md py-2 rounded-full bg-error text-on-error font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-1">Reject Order</button>
+      <button id="ao-confirm-btn" type="button" hidden class="px-gutter-md py-2 rounded-full bg-success text-on-success font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-success focus-visible:ring-offset-1">Confirm Order</button>
+      <button id="ao-done-btn" type="button" class="px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Close</button>
+    </footer>
   </dialog>
 
   <div id="toast" hidden role="status" class="fixed bottom-6 right-6 z-50 flex items-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary shadow-lg">
@@ -178,51 +278,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <span id="toast-msg" class="font-label text-label-lg"></span>
   </div>
 
-  <script>
-    var ORDERS = [
-      { id: '#BLM-2046', customer: 'Nour El-Din Hassan', date: '24 Dec 2026', total: 'EGP 2,420', status: 'Pending', items: 'Velvet Blush Rose Bouquet (×2), Pastel Morning Tulips (×1)' },
-      { id: '#BLM-2045', customer: 'Salma Mansour', date: '24 Dec 2026', total: 'EGP 1,180', status: 'Pending', items: 'Garden Meadow Luxe Bouquet (×1)' },
-      { id: '#BLM-2044', customer: 'Karim El-Sayed', date: '23 Dec 2026', total: 'EGP 850', status: 'Confirmed', items: 'Velvet Blush Rose Bouquet (×1)' },
-      { id: '#BLM-2019', customer: 'Youssef Ibrahim', date: '10 Dec 2026', total: 'EGP 980', status: 'Rejected', items: 'Crimson Velvet Roses (×1)' }
-    ];
-    function renderOrders() {
-      document.getElementById('orders-body').innerHTML = ORDERS.map(function (o, idx) {
-        var badgeClass = o.status === 'Confirmed' ? 'bg-success-container text-on-success-container' : (o.status === 'Rejected' ? 'bg-error-container text-on-error-container' : 'bg-warning-container text-on-warning-container');
-        var actions = o.status === 'Pending'
-          ? '<button type="button" onclick="setStatus(' + idx + ',\'Confirmed\')" class="px-3 py-1.5 rounded-full bg-success text-on-success font-label text-label-md">Confirm</button>' +
-            '<button type="button" onclick="setStatus(' + idx + ',\'Rejected\')" class="px-3 py-1.5 rounded-full bg-error text-on-error font-label text-label-md">Reject</button>'
-          : '';
-        return '<tr class="hover:bg-surface-container-low/50">' +
-          '<td class="px-gutter-md py-4 font-mono text-mono-md tabular-nums">' + o.id + '</td>' +
-          '<td class="px-gutter-md py-4 font-body text-body-md">' + o.customer + '</td>' +
-          '<td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant">' + o.date + '</td>' +
-          '<td class="px-gutter-md py-4 font-title text-title-md text-primary tabular-nums">' + o.total + '</td>' +
-          '<td class="px-gutter-md py-4"><span class="px-2.5 py-1 rounded-full ' + badgeClass + ' font-label text-label-sm">' + o.status + '</span></td>' +
-          '<td class="px-gutter-md py-4 text-right"><div class="inline-flex items-center gap-gutter-xs">' +
-            '<button type="button" onclick="viewOrder(' + idx + ')" class="px-3 py-1.5 rounded-full border border-outline-variant font-label text-label-md hover:bg-surface-container-low">Details</button>' +
-            actions +
-          '</div></td></tr>';
-      }).join('');
-    }
-    function setStatus(idx, status) {
-      ORDERS[idx].status = status;
-      renderOrders();
-      var t = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = status === 'Confirmed'
-        ? 'Order ' + ORDERS[idx].id + ' Confirmed — stock quantities deducted.'
-        : 'Order ' + ORDERS[idx].id + ' Rejected.';
-      t.hidden = false;
-      setTimeout(function () { t.hidden = true; }, 2400);
-    }
-    function viewOrder(idx) {
-      var o = ORDERS[idx];
-      document.getElementById('ao-id').textContent = 'Order ' + o.id;
-      document.getElementById('ao-meta').textContent = o.customer + ' • ' + o.date + ' • ' + o.status;
-      document.getElementById('ao-items').textContent = o.items + ' — Total: ' + o.total;
-      document.getElementById('admin-order-modal').showModal();
-    }
-    renderOrders();
-  </script>
+  <script type="module" src="../../js/orders.js"></script>
 
 
 </body></html>
