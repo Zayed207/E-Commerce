@@ -138,28 +138,57 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="flex-1 flex flex-col min-w-0">
       <header class="bg-surface-container-lowest border-b border-outline-variant/60 px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
         <div>
-          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Category Management</h1>
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Category Management</h1>
+            <span id="cat-count" class="px-2.5 py-0.5 rounded-full bg-sage-mist text-on-sage-mist font-label text-label-sm tabular-nums">0 categories</span>
+          </div>
           <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Organize floral varieties. Categories with assigned products cannot be deleted.</p>
         </div>
-        <button type="button" onclick="openCatModal(&#39;add&#39;)" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container shadow-sm">
+        <button id="add-cat-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-lg py-2.5 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed">
           <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
           <span>Add Category</span>
         </button>
       </header>
 
       <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-lg">
-        <div id="cat-alert" hidden role="alert" class="rounded-lg bg-error-container text-on-error-container p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div id="cat-alert" hidden role="alert" aria-live="polite" class="rounded-lg bg-error-container text-on-error-container p-gutter-md flex items-center justify-between gap-gutter-md">
           <div class="flex items-center gap-gutter-sm">
-            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span>
+            <span id="cat-alert-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">block</span>
             <span id="cat-alert-msg" class="font-body text-body-md"></span>
           </div>
-          <button type="button" onclick="this.parentElement.hidden=true" class="font-label text-label-md underline">Dismiss</button>
+          <button id="cat-alert-dismiss" type="button" class="font-label text-label-md underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current rounded">Dismiss</button>
         </div>
 
-        <div class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest border border-outline-variant/70 shadow-sm">
+        <div id="cat-loading" role="status" aria-live="polite" class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-xl text-center text-on-surface-variant font-body text-body-md">
+          Loading categories...
+        </div>
+
+        <div id="cat-load-error" hidden role="alert" class="rounded-xl bg-error-container text-on-error-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[22px] shrink-0" aria-hidden="true">error</span>
+            <div>
+              <h2 class="font-title text-title-md">Unable to load categories</h2>
+              <p id="cat-load-error-msg" class="font-body text-body-md mt-1"></p>
+            </div>
+          </div>
+          <button id="cat-retry-btn" type="button" class="px-gutter-md py-2 rounded-full bg-surface-container-lowest text-on-error-container font-label text-label-lg border border-outline-variant hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-current shrink-0">Retry</button>
+        </div>
+
+        <div id="cat-empty" hidden class="rounded-xl bg-surface-container-lowest border border-outline-variant/70 p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[36px] text-on-surface-variant" aria-hidden="true">category</span>
+          <h2 class="font-title text-title-lg text-on-surface">No categories yet</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Add your first category to start organizing products.</p>
+          <button id="cat-empty-add-btn" type="button" class="mt-2 inline-flex items-center gap-gutter-xs px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span>Add Category</span>
+          </button>
+        </div>
+
+        <div id="cat-table-wrapper" hidden class="w-full overflow-x-auto rounded-xl bg-surface-container-lowest border border-outline-variant/70 shadow-sm">
           <table class="w-full text-left border-collapse">
             <thead class="bg-surface-container-low border-b border-outline-variant/70">
               <tr>
+                <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">ID</th>
                 <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Category Name</th>
                 <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant">Assigned Products</th>
                 <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant text-right">Actions</th>
@@ -173,64 +202,37 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <!-- Add/Edit Category Modal -->
-  <dialog id="cat-modal" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-md w-full backdrop:bg-on-surface/40">
+  <dialog id="cat-modal" aria-labelledby="cm-title" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-md w-full backdrop:bg-on-surface/40">
     <header class="flex items-start justify-between mb-gutter-md">
       <h2 id="cm-title" class="font-title text-title-lg text-on-surface">Add Category</h2>
-      <button type="button" onclick="document.getElementById(&#39;cat-modal&#39;).close()" aria-label="Close dialog" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center"><span class="material-symbols-outlined text-[20px]">close</span></button>
+      <button id="cm-close-btn" type="button" aria-label="Close dialog" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"><span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span></button>
     </header>
-    <form onsubmit="saveCat(event)" class="flex flex-col gap-gutter-md">
-      <label class="flex flex-col gap-1"><span class="font-label text-label-md">Category Name *</span><input id="cm-name" type="text" required placeholder="e.g. Dried Botanicals" class="rounded-md border border-outline-variant px-3 py-2 text-body-md"></label>
+    <div id="cm-form-error" hidden role="alert" class="mb-gutter-md rounded-md bg-error-container text-on-error-container p-gutter-sm font-body text-body-md"></div>
+    <form id="cat-form" novalidate class="flex flex-col gap-gutter-md">
+      <div class="flex flex-col gap-1">
+        <label for="cm-name" class="font-label text-label-md">Category Name * <span class="text-on-surface-variant font-normal">(2–30 characters)</span></label>
+        <input id="cm-name" name="name" type="text" autocomplete="off" aria-describedby="cm-name-error" aria-invalid="false" placeholder="e.g. Dried Botanicals" class="rounded-md border border-outline-variant px-3 py-2 text-body-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus:border-primary">
+        <p id="cm-name-error" hidden role="alert" class="text-error font-body text-label-md"></p>
+      </div>
       <footer class="flex justify-end gap-gutter-sm">
-        <button type="button" onclick="document.getElementById(&#39;cat-modal&#39;).close()" class="px-gutter-md py-2 rounded-full border border-outline-variant font-label text-label-lg">Cancel</button>
-        <button type="submit" class="px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg">Save Category</button>
+        <button id="cm-cancel-btn" type="button" class="px-gutter-md py-2 rounded-full border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Cancel</button>
+        <button id="cm-save-btn" type="submit" class="px-gutter-lg py-2 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Save Category</button>
       </footer>
     </form>
   </dialog>
 
-  <script>
-    var CATS = [
-      { id: 1, name: 'Roses', count: 8 },
-      { id: 2, name: 'Tulips', count: 4 },
-      { id: 3, name: 'Sunflowers', count: 3 },
-      { id: 4, name: 'Orchids', count: 3 },
-      { id: 5, name: 'Lilies', count: 4 },
-      { id: 6, name: 'Bouquets', count: 2 },
-      { id: 7, name: 'Seasonal Wraps', count: 0 }
-    ];
-    function renderCats() {
-      document.getElementById('cat-body').innerHTML = CATS.map(function (c) {
-        return '<tr class="hover:bg-surface-container-low/50">' +
-          '<td class="px-gutter-md py-4 font-title text-title-md text-on-surface">' + c.name + '</td>' +
-          '<td class="px-gutter-md py-4 tabular-nums"><span class="px-2.5 py-1 rounded-full ' + (c.count > 0 ? 'bg-sage-mist text-on-sage-mist' : 'bg-surface-container text-on-surface-variant') + ' font-label text-label-sm">' + c.count + ' products</span></td>' +
-          '<td class="px-gutter-md py-4 text-right"><div class="inline-flex gap-gutter-xs">' +
-            '<button type="button" onclick="openCatModal(\'edit\', \'' + c.name + '\')" class="px-3 py-1.5 rounded-full border border-outline-variant font-label text-label-md hover:bg-surface-container-low">Edit</button>' +
-            '<button type="button" onclick="deleteCat(' + c.id + ')" class="px-3 py-1.5 rounded-full border border-outline-variant text-error font-label text-label-md hover:bg-error-container">Delete</button>' +
-          '</div></td></tr>';
-      }).join('');
-    }
-    function openCatModal(mode, name) {
-      document.getElementById('cm-title').textContent = mode === 'edit' ? 'Edit Category' : 'Add Category';
-      document.getElementById('cm-name').value = name || '';
-      document.getElementById('cat-modal').showModal();
-    }
-    function saveCat(e) {
-      e.preventDefault();
-      var name = document.getElementById('cm-name').value.trim();
-      if (name) { CATS.push({ id: Date.now(), name: name, count: 0 }); renderCats(); }
-      document.getElementById('cat-modal').close();
-    }
-    function deleteCat(id) {
-      var cat = CATS.find(function (c) { return c.id === id; });
-      if (cat.count > 0) {
-        document.getElementById('cat-alert-msg').textContent = 'Cannot delete "' + cat.name + '" because ' + cat.count + ' products are still assigned to this category.';
-        document.getElementById('cat-alert').hidden = false;
-        return;
-      }
-      CATS = CATS.filter(function (c) { return c.id !== id; });
-      renderCats();
-    }
-    renderCats();
-  </script>
+  <!-- Delete Confirmation Modal -->
+  <dialog id="cat-delete-modal" role="alertdialog" aria-labelledby="cat-del-title" aria-describedby="cat-del-desc" class="rounded-xl bg-surface-container-lowest text-on-surface p-gutter-lg shadow-xl border border-outline-variant/60 max-w-md w-full backdrop:bg-on-surface/40">
+    <h2 id="cat-del-title" class="font-title text-title-lg text-on-surface mb-2">Delete Category?</h2>
+    <p id="cat-del-desc" class="font-body text-body-md text-on-surface-variant mb-gutter-md"></p>
+    <div id="cat-del-error" hidden role="alert" class="mb-gutter-md rounded-md bg-error-container text-on-error-container p-gutter-sm font-body text-body-md"></div>
+    <footer class="flex justify-end gap-gutter-sm">
+      <button id="cat-del-cancel-btn" type="button" class="px-gutter-md py-2 rounded-full border border-outline-variant font-label text-label-lg hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1">Cancel</button>
+      <button id="cat-del-confirm-btn" type="button" class="px-gutter-lg py-2 rounded-full bg-error text-on-error font-label text-label-lg hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-error focus-visible:ring-offset-1">Delete Category</button>
+    </footer>
+  </dialog>
+
+  <script type="module" src="../../js/categories.js"></script>
 
 
 </body></html>
