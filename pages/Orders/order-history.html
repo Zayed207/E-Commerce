@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Order History — Bloomify</title>
+
+    <link rel="stylesheet" href="../../css/Orders/base.css" />
+    <link rel="stylesheet" href="../../css/Orders/history.css" />
+
+    <script type="module" src="../../js/Orders/main.js"></script>
+  </head>
+
+  <body data-page="history">
+    <div class="announcement-bar">
+      Same-day hand delivery across Cairo & Giza on orders placed before 4:00 PM
+    </div>
+
+    <header class="store-header">
+      <a href="./shop.html" class="brand"> ✿ Bloomify </a>
+
+      <nav class="main-nav">
+        <a href="./shop.html">Home</a>
+        <a href="./shop.html#products">Shop</a>
+        <a href="./shop.html#categories">Categories</a>
+        <a href="./shop.html#about">About Us</a>
+        <a href="./shop.html#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <select id="demo-user" aria-label="Choose demo identity">
+          <option value="nour">Nour El-Din Hassan</option>
+          <option value="mona">Mona</option>
+          <option value="ali">Ali</option>
+          <option value="admin">Admin</option>
+        </select>
+
+        <a href="./order-history.html">Orders</a>
+
+        <a href="./cart.html">Bag</a>
+
+        <a href="./admin-orders.html">Admin Portal</a>
+      </div>
+    </header>
+
+    <main class="content-page history-page">
+      <section id="history-access-denied" hidden>
+        <h1>Customer History</h1>
+        <p>Sign in as a customer to view your orders.</p>
+        <a href="./shop.html">Back to Storefront</a>
+      </section>
+
+      <section id="history-content">
+        <div class="page-intro">
+          <span class="eyebrow">YOUR BLOOMIFY ACCOUNT</span>
+
+          <h1>Order History</h1>
+
+          <p>
+            Track your current and past floral orders. Historical order details
+            preserve the prices submitted at checkout.
+          </p>
+        </div>
+
+        <section id="history-table-panel">
+          <div class="table-scroll">
+            <table class="data-table history-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Order Date</th>
+                  <th>Products</th>
+                  <th>Total Price</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+
+              <tbody id="order-history-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="history-empty-state" hidden>
+          <h2>No orders yet</h2>
+
+          <p>Your submitted orders will appear here.</p>
+
+          <a href="./shop.html#products"> Browse Flowers </a>
+        </section>
+      </section>
+    </main>
+
+    <footer class="store-footer">
+      <span>© 2026 Bloomify Flower Store. All prices in EGP.</span>
+
+      <span>14 Brazil St, Zamalek, Cairo · +20 100 456 7890</span>
+    </footer>
+
+    <template id="history-order-template">
+      <tr data-order-row>
+        <td data-order-id></td>
+        <td data-order-date></td>
+        <td data-order-products></td>
+        <td data-order-total></td>
+        <td>
+          <span data-order-status></span>
+        </td>
+        <td>
+          <button type="button" data-view-order>View Order Details</button>
+        </td>
+      </tr>
+
+      <tr data-order-details-row hidden>
+        <td colspan="6">
+          <strong>Submitted Item Prices</strong>
+
+          <div data-order-detail-items></div>
+
+          <div>
+            <span>Saved Order Total</span>
+            <strong data-order-detail-total></strong>
+          </div>
+        </td>
+      </tr>
+    </template>
+  </body>
+</html>

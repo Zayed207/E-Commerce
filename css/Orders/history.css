@@ -1,0 +1,6 @@
+.history-page {
+  min-height: calc(100vh - 250px);
+}
+.history-page .page-intro {
+  margin-top: 24px;
+}

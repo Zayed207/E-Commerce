@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Order Management — Bloomify Admin</title>
+
+    <link rel="stylesheet" href="../../css/Orders/base.css" />
+    <link rel="stylesheet" href="../../css/Orders/admin.css" />
+
+    <script type="module" src="../../js/Orders/main.js"></script>
+  </head>
+
+  <body data-page="admin-orders">
+    <div class="admin-layout">
+      <aside class="admin-sidebar">
+        <a href="./shop.html" class="admin-brand">
+          ✿ Bloomify
+          <small>Admin Portal</small>
+        </a>
+
+        <nav class="admin-nav">
+          <a href="./shop.html">Overview</a>
+
+          <a href="./shop.html#products">Products</a>
+
+          <a href="./shop.html#categories">Categories</a>
+
+          <a href="../admin/admin_stock_management.html">Stock</a>
+
+          <a href="./admin-orders.html" class="active"> Orders </a>
+        </nav>
+
+        <a href="./shop.html" class="storefront-link"> View Storefront </a>
+      </aside>
+
+      <main class="admin-main">
+        <header class="admin-topbar">
+          <span>Bloomify / Admin Portal</span>
+
+          <select id="demo-user" aria-label="Choose demo identity">
+            <option value="nour">Nour El-Din Hassan</option>
+
+            <option value="mona">Mona</option>
+
+            <option value="ali">Ali</option>
+
+            <option value="admin">Admin</option>
+          </select>
+        </header>
+
+        <section id="admin-access-denied" hidden>
+          <h1>Admin Access Required</h1>
+
+          <p>Switch to the Admin account to manage orders.</p>
+
+          <a href="./shop.html">Back to Storefront</a>
+        </section>
+
+        <section id="admin-orders-content">
+          <header class="admin-page-heading">
+            <div>
+              <h1>Order Management</h1>
+
+              <p>
+                Confirming a Pending order deducts item quantities from
+                inventory; rejecting preserves stock.
+              </p>
+            </div>
+
+            <span class="metric-chip">
+              <strong id="pending-orders-count">0</strong>
+              Pending
+            </span>
+          </header>
+
+          <section id="admin-orders-table-card">
+            <div class="table-scroll">
+              <table class="data-table admin-orders-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="admin-order-rows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="admin-orders-empty" hidden>
+            <h2>No Orders Submitted</h2>
+
+            <p>Customer orders will appear here after checkout.</p>
+          </section>
+
+          <p class="admin-footnote">
+            Confirmed and Rejected are final decisions. Decision buttons are
+            hidden for final orders.
+          </p>
+        </section>
+      </main>
+    </div>
+
+    <template id="admin-order-template">
+      <tr data-order-row>
+        <td data-order-id></td>
+
+        <td data-order-customer></td>
+
+        <td data-order-date></td>
+
+        <td>
+          <strong data-order-total></strong>
+        </td>
+
+        <td>
+          <span data-order-status></span>
+        </td>
+
+        <td>
+          <button type="button" data-order-details>Details</button>
+
+          <span data-order-decisions>
+            <button type="button" data-confirm-order>Confirm</button>
+
+            <button type="button" data-reject-order>Reject</button>
+          </span>
+        </td>
+      </tr>
+
+      <tr data-order-details-row hidden>
+        <td colspan="6">
+          <div class="order-details">
+            <strong data-order-detail-heading></strong>
+
+            <div data-order-detail-items></div>
+
+            <div>
+              <span>Saved Order Total</span>
+              <strong data-order-detail-total></strong>
+            </div>
+          </div>
+        </td>
+      </tr>
+    </template>
+  </body>
+</html>
