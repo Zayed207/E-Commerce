@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Secure Checkout — Bloomify</title>
+
+    <link rel="stylesheet" href="../../css/Orders/base.css" />
+    <link rel="stylesheet" href="../../css/Orders/checkout.css" />
+
+    <script type="module" src="../../js/Orders/main.js"></script>
+  </head>
+
+  <body data-page="checkout">
+    <header class="checkout-header">
+      <a href="./cart.html">← Back to Cart</a>
+      <a href="./shop.html" class="checkout-brand">✿ Bloomify</a>
+      <span>Secure Checkout</span>
+    </header>
+
+    <main class="content-page checkout-page">
+      <section id="checkout-access-denied" hidden>
+        <h1>Secure Checkout</h1>
+        <p>Only customers can submit orders.</p>
+        <a href="./shop.html">Back to Storefront</a>
+      </section>
+
+      <section id="checkout-content">
+        <h1>Checkout</h1>
+        <p>Review your details and order before submitting.</p>
+
+        <form id="checkout-form" class="checkout-layout">
+          <div class="checkout-fields">
+            <section class="panel form-panel">
+              <h2>Customer Information</h2>
+
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="checkout-full-name">Full Name *</label>
+                  <input
+                    id="checkout-full-name"
+                    name="fullName"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+
+                <div class="form-field">
+                  <label for="checkout-phone">Phone Number *</label>
+                  <input id="checkout-phone" name="phone" type="tel" required />
+                </div>
+
+                <div class="form-field full-field">
+                  <label for="checkout-email">Email Address *</label>
+                  <input
+                    id="checkout-email"
+                    name="email"
+                    type="email"
+                    required
+                  />
+                </div>
+              </div>
+            </section>
+
+            <section class="panel form-panel">
+              <h2>Shipping Address</h2>
+
+              <div class="form-grid">
+                <div class="form-field full-field">
+                  <label for="checkout-street">
+                    Street Address & Apartment *
+                  </label>
+                  <input id="checkout-street" name="street" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="checkout-city">District / City *</label>
+                  <input id="checkout-city" name="city" required />
+                </div>
+
+                <div class="form-field">
+                  <label for="checkout-gift-message"> Gift Message </label>
+                  <input id="checkout-gift-message" name="giftMessage" />
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <aside class="panel checkout-summary">
+            <h2>Order Summary</h2>
+
+            <div id="checkout-items" aria-live="polite"></div>
+
+            <p id="checkout-empty" hidden>
+              Your cart is empty.
+              <a href="./shop.html">Browse flowers</a>
+            </p>
+
+            <div class="summary-row">
+              <span>Delivery</span>
+              <strong>Free</strong>
+            </div>
+
+            <div class="summary-total">
+              <span>Total Amount</span>
+              <strong id="checkout-total">EGP 0.00</strong>
+            </div>
+
+            <p id="checkout-feedback" role="status" hidden></p>
+
+            <button
+              id="place-order-button"
+              type="submit"
+              class="button button-dark button-full"
+            >
+              Place Order · EGP 0.00
+            </button>
+
+            <p class="checkout-note">
+              New orders start as Pending until confirmed by our administrator.
+            </p>
+          </aside>
+        </form>
+      </section>
+
+      <section id="order-confirmation" hidden>
+        <h1>Thank you for your order.</h1>
+
+        <p>
+          Your order has been submitted and is awaiting administrator
+          confirmation.
+        </p>
+
+        <div>
+          <span>Order ID</span>
+          <strong id="confirmation-order-id"></strong>
+        </div>
+
+        <div>
+          <span>Order Total</span>
+          <strong id="confirmation-order-total"></strong>
+        </div>
+
+        <span class="status-pill">Pending</span>
+
+        <a href="./order-history.html">View Order History</a>
+        <a href="./shop.html">Continue Shopping</a>
+      </section>
+    </main>
+
+    <template id="checkout-item-template">
+      <div class="checkout-item">
+        <img data-product-image alt="" />
+        <div>
+          <strong data-product-name></strong>
+          <span data-product-quantity></span>
+        </div>
+        <strong data-product-subtotal></strong>
+      </div>
+    </template>
+  </body>
+</html>
